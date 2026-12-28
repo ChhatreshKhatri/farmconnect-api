@@ -2,10 +2,10 @@
 
 Backend REST API for FarmConnect, migrated from ASP.NET Core 8.0 + Azure SQL to **Cloudflare Workers (TypeScript + Hono)** + **Cloudflare D1 (SQLite)** to run within Cloudflare's Free Tier.
 
-- **Live API:** `https://fcapi.chhatreshkhatri.com`
-- **Swagger UI:** `https://fcapi.chhatreshkhatri.com/swagger`
-- **OpenAPI Spec:** `https://fcapi.chhatreshkhatri.com/openapi.json`
-- **Health Check:** `GET https://fcapi.chhatreshkhatri.com/health`
+- **Live API:** `https://fc-api.chhatreshkhatri.com`
+- **Swagger UI:** `https://fc-api.chhatreshkhatri.com/swagger`
+- **OpenAPI Spec:** `https://fc-api.chhatreshkhatri.com/openapi.json`
+- **Health Check:** `GET https://fc-api.chhatreshkhatri.com/health`
 - **Database:** Cloudflare D1 (`farmconnect-db`, region: `APAC`)
 - **Frontend Repo:** [FarmConnect-Next.jsApp](https://github.com/ChhatreshKhatri/FarmConnect-Next.jsApp)
 
@@ -78,7 +78,7 @@ npx wrangler secret put JWT_SECRET --name fc-api
 In `FarmConnect-Next.jsApp`, set:
 
 ```env
-NEXT_PUBLIC_API_URL=https://fcapi.chhatreshkhatri.com
+NEXT_PUBLIC_API_URL=https://fc-api.chhatreshkhatri.com
 ```
 
 ## API Endpoints
