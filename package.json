@@ -1,0 +1,21 @@
+{
+  "name": "fc-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --minify --format=esm --target=es2022 --platform=neutral --conditions=worker --outfile=dist/worker.js",
+    "dev": "cf dev",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "@hono/swagger-ui": "^0.6.5",
+    "hono": "^4.7.10"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250525.0",
+    "esbuild": "^0.25.5",
+    "typescript": "^5.8.3"
+  }
+}
