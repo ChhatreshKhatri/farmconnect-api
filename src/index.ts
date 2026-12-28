@@ -33,14 +33,14 @@ const healthHandler = (c: { json: (data: Record<string, string>) => Response }) 
   });
 
 app.get("/", healthHandler);
-app.get("/api/health", healthHandler);
+app.get("/health", healthHandler);
 
 app.route("/", docsRoutes);
-app.route("/api", authRoutes);
-app.route("/api/feed", feedRoutes);
-app.route("/api/medicine", medicineRoutes);
-app.route("/api/livestock", livestockRoutes);
-app.route("/api/request", requestRoutes);
-app.route("/api/feedback", feedbackRoutes);
+app.route("/", authRoutes);
+app.route("/feed", feedRoutes);
+app.route("/medicine", medicineRoutes);
+app.route("/livestock", livestockRoutes);
+app.route("/request", requestRoutes);
+app.route("/feedback", feedbackRoutes);
 
 export default app;

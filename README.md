@@ -5,7 +5,7 @@ Backend REST API for FarmConnect, migrated from ASP.NET Core 8.0 + Azure SQL to 
 - **Live API:** `https://fcapi.chhatreshkhatri.com`
 - **Swagger UI:** `https://fcapi.chhatreshkhatri.com/swagger`
 - **OpenAPI Spec:** `https://fcapi.chhatreshkhatri.com/openapi.json`
-- **Health Check:** `GET https://fcapi.chhatreshkhatri.com/api/health`
+- **Health Check:** `GET https://fcapi.chhatreshkhatri.com/health`
 - **Database:** Cloudflare D1 (`farmconnect-db`, region: `APAC`)
 - **Frontend Repo:** [FarmConnect-Next.jsApp](https://github.com/ChhatreshKhatri/FarmConnect-Next.jsApp)
 
@@ -86,45 +86,45 @@ NEXT_PUBLIC_API_URL=https://fcapi.chhatreshkhatri.com
 All entity responses preserve the original PascalCase JSON property names (`FeedId`, `MedicineId`, `LivestockId`, `RequestId`, `FeedbackId`, `UserId`, etc.) and never expose password hashes or salts.
 
 ### Health & Authentication
-- `GET /` or `GET /api/health` — Service health check
-- `POST /api/register` — Register a user (`Owner` or `Supplier`)
-- `POST /api/login` — Login and receive HS256 JWT (`token`)
+- `GET /` or `GET /health` — Service health check
+- `POST /register` — Register a user (`Owner` or `Supplier`)
+- `POST /login` — Login and receive HS256 JWT (`token`)
 
 ### Livestock (`Owner`)
-- `GET /api/livestock`
-- `GET /api/livestock/:livestockId`
-- `GET /api/livestock/user/:userId`
-- `POST /api/livestock`
-- `PUT /api/livestock/:livestockId`
-- `DELETE /api/livestock/:livestockId`
+- `GET /livestock`
+- `GET /livestock/:livestockId`
+- `GET /livestock/user/:userId`
+- `POST /livestock`
+- `PUT /livestock/:livestockId`
+- `DELETE /livestock/:livestockId`
 
 ### Feed (`Owner`/`Supplier` read, `Supplier` write)
-- `GET /api/feed`
-- `GET /api/feed/:feedId`
-- `GET /api/feed/user/:userId`
-- `POST /api/feed`
-- `PUT /api/feed/:feedId`
-- `DELETE /api/feed/:feedId`
+- `GET /feed`
+- `GET /feed/:feedId`
+- `GET /feed/user/:userId`
+- `POST /feed`
+- `PUT /feed/:feedId`
+- `DELETE /feed/:feedId`
 
 ### Medicine (`Owner`/`Supplier` read, `Supplier` write)
-- `GET /api/medicine`
-- `GET /api/medicine/:medicineId`
-- `GET /api/medicine/user/:userId` (`Supplier`)
-- `POST /api/medicine`
-- `PUT /api/medicine/:medicineId`
-- `DELETE /api/medicine/:medicineId`
+- `GET /medicine`
+- `GET /medicine/:medicineId`
+- `GET /medicine/user/:userId` (`Supplier`)
+- `POST /medicine`
+- `PUT /medicine/:medicineId`
+- `DELETE /medicine/:medicineId`
 
 ### Requests
-- `GET /api/request` (authenticated)
-- `GET /api/request/:requestId` (`Owner`/`Supplier`)
-- `GET /api/request/user/:userId` (`Owner`/`Supplier`)
-- `GET /api/request/user/:userId/medicines-or-feeds` (`Owner`/`Supplier`)
-- `POST /api/request` (`Owner`)
-- `PUT /api/request/:requestId` (`Supplier` — updates `Status`)
-- `DELETE /api/request/:requestId` (`Owner`)
+- `GET /request` (authenticated)
+- `GET /request/:requestId` (`Owner`/`Supplier`)
+- `GET /request/user/:userId` (`Owner`/`Supplier`)
+- `GET /request/user/:userId/medicines-or-feeds` (`Owner`/`Supplier`)
+- `POST /request` (`Owner`)
+- `PUT /request/:requestId` (`Supplier` — updates `Status`)
+- `DELETE /request/:requestId` (`Owner`)
 
 ### Feedback
-- `GET /api/feedback` (`Owner`/`Supplier`)
-- `GET /api/feedback/user/:userId` (`Owner`/`Supplier`)
-- `POST /api/feedback` (`Owner`)
-- `DELETE /api/feedback/:feedbackId` (`Owner`)
+- `GET /feedback` (`Owner`/`Supplier`)
+- `GET /feedback/user/:userId` (`Owner`/`Supplier`)
+- `POST /feedback` (`Owner`)
+- `DELETE /feedback/:feedbackId` (`Owner`)

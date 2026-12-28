@@ -203,7 +203,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           type: "http",
           scheme: "bearer",
           bearerFormat: "JWT",
-          description: "Paste the JWT returned by POST /api/login.",
+          description: "Paste the JWT returned by POST /login.",
         },
       },
       schemas: {
@@ -245,14 +245,14 @@ export function buildOpenApiSpec(serverUrl: string) {
       },
     },
     paths: {
-      "/api/health": {
+      "/health": {
         get: {
           tags: ["Health"],
           summary: "Service health check",
           responses: { "200": { description: "OK" } },
         },
       },
-      "/api/register": {
+      "/register": {
         post: {
           tags: ["Authentication"],
           summary: "Register a new Owner or Supplier",
@@ -264,7 +264,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           },
         },
       },
-      "/api/login": {
+      "/login": {
         post: {
           tags: ["Authentication"],
           summary: "Authenticate and receive a JWT (30-min expiry)",
@@ -275,7 +275,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           },
         },
       },
-      "/api/feed": {
+      "/feed": {
         get: {
           tags: ["Feed"],
           summary: "List all feeds (Owner, Supplier)",
@@ -290,7 +290,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Feed added successfully" } },
         },
       },
-      "/api/feed/user/{userId}": {
+      "/feed/user/{userId}": {
         get: {
           tags: ["Feed"],
           summary: "List feeds by userId (Owner, Supplier)",
@@ -299,7 +299,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Array of feeds" } },
         },
       },
-      "/api/feed/{feedId}": {
+      "/feed/{feedId}": {
         get: {
           tags: ["Feed"],
           summary: "Get feed by ID (Owner, Supplier)",
@@ -323,7 +323,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Deleted" }, "404": { description: "Not found" } },
         },
       },
-      "/api/medicine": {
+      "/medicine": {
         get: {
           tags: ["Medicine"],
           summary: "List all medicines (Owner, Supplier)",
@@ -341,7 +341,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           },
         },
       },
-      "/api/medicine/user/{userId}": {
+      "/medicine/user/{userId}": {
         get: {
           tags: ["Medicine"],
           summary: "List medicines by userId (Supplier)",
@@ -350,7 +350,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Array of medicines" } },
         },
       },
-      "/api/medicine/{medicineId}": {
+      "/medicine/{medicineId}": {
         get: {
           tags: ["Medicine"],
           summary: "Get medicine by ID (Owner, Supplier)",
@@ -374,7 +374,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Deleted" }, "404": { description: "Not found" } },
         },
       },
-      "/api/livestock": {
+      "/livestock": {
         get: {
           tags: ["Livestock"],
           summary: "List all livestock (Owner)",
@@ -389,7 +389,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Livestock added successfully" } },
         },
       },
-      "/api/livestock/user/{userId}": {
+      "/livestock/user/{userId}": {
         get: {
           tags: ["Livestock"],
           summary: "List livestock by userId (Owner)",
@@ -398,7 +398,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Array of livestock" } },
         },
       },
-      "/api/livestock/{livestockId}": {
+      "/livestock/{livestockId}": {
         get: {
           tags: ["Livestock"],
           summary: "Get livestock by ID (Owner)",
@@ -422,7 +422,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Deleted" }, "404": { description: "Not found" } },
         },
       },
-      "/api/request": {
+      "/request": {
         get: {
           tags: ["Request"],
           summary: "List all requests (authenticated)",
@@ -437,7 +437,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Request added successfully" } },
         },
       },
-      "/api/request/user/{userId}": {
+      "/request/user/{userId}": {
         get: {
           tags: ["Request"],
           summary: "List requests by userId (Owner, Supplier)",
@@ -446,7 +446,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Array of requests" } },
         },
       },
-      "/api/request/user/{userId}/medicines-or-feeds": {
+      "/request/user/{userId}/medicines-or-feeds": {
         get: {
           tags: ["Request"],
           summary: "List medicine/feed requests by userId (Owner, Supplier)",
@@ -455,7 +455,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Array of requests" } },
         },
       },
-      "/api/request/{requestId}": {
+      "/request/{requestId}": {
         get: {
           tags: ["Request"],
           summary: "Get request by ID (Owner, Supplier)",
@@ -479,7 +479,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Deleted" }, "404": { description: "Not found" } },
         },
       },
-      "/api/feedback": {
+      "/feedback": {
         get: {
           tags: ["Feedback"],
           summary: "List all feedback (Owner, Supplier)",
@@ -494,7 +494,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "201": { description: "Feedback added successfully" } },
         },
       },
-      "/api/feedback/user/{userId}": {
+      "/feedback/user/{userId}": {
         get: {
           tags: ["Feedback"],
           summary: "List feedback by userId (Owner, Supplier)",
@@ -503,7 +503,7 @@ export function buildOpenApiSpec(serverUrl: string) {
           responses: { "200": { description: "Array of feedback" } },
         },
       },
-      "/api/feedback/{feedbackId}": {
+      "/feedback/{feedbackId}": {
         delete: {
           tags: ["Feedback"],
           summary: "Delete feedback (Owner)",
