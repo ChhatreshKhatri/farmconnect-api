@@ -15,7 +15,7 @@ Backend REST API for FarmConnect, migrated from ASP.NET Core 8.0 + Azure SQL to 
 
 - **Runtime:** Cloudflare Workers (Free Tier)
 - **Framework:** Hono + TypeScript
-- **Database:** Cloudflare D1 (SQLite) — schema in [migrations/0001_init.sql](migrations/0001_init.sql)
+- **Database:** Cloudflare D1 (SQLite) — schema in [schema/0001_init.sql](schema/0001_init.sql)
 - **Auth:** Web Crypto PBKDF2-SHA256 password hashing + HS256 JWT (30-minute expiry) with `Owner` and `Supplier` roles
 - **Observability:** Workers Logs & Traces enabled in [cloudflare.config.ts](cloudflare.config.ts)
 
@@ -23,7 +23,7 @@ Backend REST API for FarmConnect, migrated from ASP.NET Core 8.0 + Azure SQL to 
 
 ```text
 ├── cloudflare.config.ts     # Cloudflare CLI (cf) configuration & D1 binding
-├── migrations/
+├── schema/
 │   └── 0001_init.sql        # D1 (SQLite) schema & indexes
 ├── src/
 │   ├── index.ts             # Hono app entrypoint & route mounting
