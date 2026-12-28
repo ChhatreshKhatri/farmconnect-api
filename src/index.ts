@@ -28,7 +28,7 @@ app.onError((err, c) => {
 const healthHandler = (c: { json: (data: Record<string, string>) => Response }) =>
   c.json({
     status: "ok",
-    service: "fc-api",
+    service: "farmconnect-api",
     runtime: "cloudflare-workers",
   });
 

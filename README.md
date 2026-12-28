@@ -70,7 +70,7 @@ cf deploy    # Deploy to Cloudflare Workers
 `JWT_SECRET` is stored as a Cloudflare Worker secret (never committed to source control). To rotate it:
 
 ```bash
-npx wrangler secret put JWT_SECRET --name fc-api
+npx wrangler secret put JWT_SECRET --name farmconnect-api
 ```
 
 ## Frontend Configuration

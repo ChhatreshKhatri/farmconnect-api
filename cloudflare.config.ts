@@ -1,8 +1,8 @@
-// Cloudflare CLI (cf) configuration for fc-api
+// Cloudflare CLI (cf) configuration for farmconnect-api
 // Docs: https://developers.cloudflare.com/cf/projects/cloudflare-config/
 
 export default {
-  name: "fc-api",
+  name: "farmconnect-api",
   main: "src/index.ts",
   compatibilityDate: "2026-12-28",
   observability: {
@@ -19,6 +19,6 @@ export default {
     },
   },
   vars: {
-    JWT_ISSUER: "fc-api",
+    JWT_ISSUER: "farmconnect-api",
   },
 };
